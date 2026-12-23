@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from backend.models.entreprise import Entreprise
+from models.entreprise import Entreprise
 
 
 from db.db import Base

@@ -2,12 +2,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from db.db import Base, engine
-import models  
+from routes import activites, contacts, entreprise, opportunites, utilisateurs
 
 
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
+
     title="API CRM ",
     description="Backend de gestion de la relation client (Entreprises, Contacts, Opportunités, Activités)",
     version="1.0.0",
@@ -26,6 +27,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(entreprise.router)
+app.include_router(utilisateurs.router)
+app.include_router(contacts.router)
+app.include_router(opportunites.router)
+app.include_router(activites.router)
 
 @app.get("/", tags=["Santé"])
 def accueil():
